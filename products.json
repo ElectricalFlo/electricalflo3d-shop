@@ -484,12 +484,12 @@
   {
     "id": "radtel-rt950pro-cupholder",
     "category": "radio",
-    "name": "Cup Holder for Radtel RT-950 Pro (and identical models)",
+    "name": "Cup Holder for Radtel RT-950 Pro",
     "price": 39,
     "compatible_batteries": [
       "RT-950 PRO (2600mAh)"
     ],
-    "note": "Made to order. Custom callsign in glow-in-the-dark. Also fits the same radio sold under other brand names or model numbers. Enter your exact model below and I’ll confirm the fit. Pictures and demo video coming soon.",
+    "note": "Made to order. Custom callsign in glow-in-the-dark. Pictures and demo video coming soon.",
     "badges": [
       "New",
       "Made to Order",
@@ -497,16 +497,6 @@
       "Glow-in-the-Dark Callsign"
     ],
     "callsign": true,
-    "text_options": [
-      {
-        "key": "radio_model",
-        "label": "Your radio model (if not RT-950 Pro)",
-        "short": "Radio model",
-        "placeholder": "Leave blank for RT-950 Pro",
-        "required": false,
-        "maxlength": 40
-      }
-    ],
     "images": [
       "images/coming-soon.jpg"
     ],
@@ -529,18 +519,20 @@
     ],
     "callsign": true,
     "featured_order": 10,
-    "text_options": [
-      {
-        "key": "radio_model",
-        "label": "Your radio model (if not VR-N76)",
-        "short": "Radio model",
-        "placeholder": "e.g. BTECH UV-PRO",
-        "required": false,
-        "maxlength": 40
-      }
-    ],
     "images": [
       "images/coming-soon.jpg"
+    ],
+    "options": [
+      {
+        "key": "radio",
+        "label": "Your radio",
+        "placeholder": "Choose your radio",
+        "choices": [
+          "VGC VR-N76",
+          "BTECH UV-PRO",
+          "Radioddity GA-5WB"
+        ]
+      }
     ]
   },
   {
