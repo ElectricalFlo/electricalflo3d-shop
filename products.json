@@ -268,9 +268,11 @@
     "name": "Cup Holder for Kenwood / EF Johnson / Viking VP8000",
     "price": 39,
     "compatible_batteries": [
-      "KNB-L3"
+      "KNB-L2",
+      "KNB-L3",
+      "KNB-L11"
     ],
-    "note": "Made to order. Custom callsign in glow-in-the-dark. Have a different battery? Enter the model in the battery box below.",
+    "note": "Made to order. Custom callsign in glow-in-the-dark. Choose your battery below so the holder fits your exact setup.",
     "badges": [
       "Made to Order",
       "Custom Callsign",
@@ -283,16 +285,19 @@
       "images/VP8000_1.jpg"
     ],
     "callsign": true,
-    "text_options": [
+    "featured_order": 11,
+    "options": [
       {
         "key": "battery",
-        "label": "Battery model (if not KNB-L3)",
-        "placeholder": "Leave blank for KNB-L3",
-        "required": false,
-        "maxlength": 40
+        "label": "Your battery",
+        "placeholder": "Choose your battery",
+        "choices": [
+          "KNB-L2",
+          "KNB-L3",
+          "KNB-L11"
+        ]
       }
-    ],
-    "featured_order": 11
+    ]
   },
   {
     "id": "APX900-cupholder",
