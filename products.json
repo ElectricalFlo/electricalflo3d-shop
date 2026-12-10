@@ -2,7 +2,7 @@
   {
     "id": "veto-mb2-two-full-inserts",
     "category": "tool-storage",
-    "featured_order": 2,
+    "featured_order": 17,
     "name": "Veto MB2 Screwdriver Insert Set — Both Side Pockets",
     "price": 54.99,
     "note": "Organize both exterior side pockets of your Veto MB2. You will receive four made-to-order halves: two halves for the left pocket and two halves for the right pocket. Choose one tested driver setup for each half. Fits any color Veto MB2 and is printed in black. Veto MB2 bag and tools are not included.",
@@ -72,7 +72,7 @@
   {
     "id": "veto-mb2-one-full-insert",
     "category": "tool-storage",
-    "featured_order": 1,
+    "featured_order": 16,
     "name": "Veto MB2 Screwdriver Insert — One Side Pocket",
     "price": 29.99,
     "note": "Organize one exterior side pocket of your Veto MB2. You will receive two made-to-order halves that combine to form one complete pocket insert. Choose one tested driver setup for each half. Fits any color Veto MB2 and is printed in black. Veto MB2 bag and tools are not included.",
@@ -131,7 +131,7 @@
   {
     "id": "veto-mb2-expansion-half-insert",
     "category": "tool-storage",
-    "featured_order": 3,
+    "featured_order": 18,
     "name": "Veto MB2 Swap Half — For Existing Insert Owners",
     "price": 19.99,
     "note": "For customers who already own an ElectricalFlo MB2 insert and want to change one half of their setup. You will receive one made-to-order half. It cannot organize a pocket by itself; one additional compatible half is required. Printed in black. Veto MB2 bag and tools are not included.",
@@ -194,7 +194,7 @@
       "NNTN7033A",
       "PMNN4487A"
     ],
-    "note": "Made to order. Custom callsign in glow-in-the-dark. Compatible with both XE and Non-XE versions",
+    "note": "Made to order. Custom callsign in glow-in-the-dark. Compatible with both XE and Non-XE versions.",
     "badges": [
       "Made to Order",
       "Custom Callsign",
@@ -210,7 +210,9 @@
       "images/APXDonaldRoyce.JPEG",
       "images/APXMarshal56.JPG",
       "images/APX8000_1.jpg"
-    ]
+    ],
+    "callsign": true,
+    "featured_order": 1
   },
   {
     "id": "apx-cupholder-wclip",
@@ -235,14 +237,16 @@
       "images/APX_CLIP3.jpg",
       "images/APX_CLIP4.jpg",
       "images/APX_CLIP5.jpg"
-    ]
+    ],
+    "callsign": true,
+    "featured_order": 2
   },
   {
     "id": "apxnext-cupholder",
     "category": "radio",
     "name": "Cup Holder for Motorola APX NEXT with or without Belt Clip Holster",
     "price": 45,
-    "note": "Made to order. Custom callsign in glow-in-the-dark. Designed for APX NEXT without belt clip, but customers have confirmed it sits lower without the belt clip and higher with the belt clip.",
+    "note": "Made to order. Custom callsign in glow-in-the-dark. Fits the APX NEXT with or without the belt clip holster. The radio sits a little higher with the belt clip on.",
     "badges": [
       "Made to Order",
       "Custom Callsign",
@@ -254,17 +258,19 @@
       "images/APXNEXT_CLIP3.jpg",
       "images/APXNEXT_NOCLIP1.jpg",
       "images/APXNEXT_NOCLIP2.jpg"
-    ]
+    ],
+    "callsign": true,
+    "featured_order": 3
   },
   {
     "id": "vp8000",
     "category": "radio",
-    "name": "Cup Holder for Kenwood / EJ Johnson / Viking VP8000",
+    "name": "Cup Holder for Kenwood / EF Johnson / Viking VP8000",
     "price": 39,
     "compatible_batteries": [
       "KNB-L3"
     ],
-    "note": "Made to order. Custom callsign in glow-in-the-dark. If you have another battery type, add the model to the notes at checkout.",
+    "note": "Made to order. Custom callsign in glow-in-the-dark. Have a different battery? Enter the model in the battery box below.",
     "badges": [
       "Made to Order",
       "Custom Callsign",
@@ -275,7 +281,18 @@
       "images/A8162483-AC72-40F2-B5EC-8F674F6A2E56_1_201_a.jpeg",
       "images/4FCC6179-A2BF-431F-B549-A6C29E03DCC0_1_201_a.jpeg",
       "images/VP8000_1.jpg"
-    ]
+    ],
+    "callsign": true,
+    "text_options": [
+      {
+        "key": "battery",
+        "label": "Battery model (if not KNB-L3)",
+        "placeholder": "Leave blank for KNB-L3",
+        "required": false,
+        "maxlength": 40
+      }
+    ],
+    "featured_order": 11
   },
   {
     "id": "APX900-cupholder",
@@ -291,7 +308,7 @@
       "PMNN4448",
       "PMNN4448AR"
     ],
-    "note": "Made to order. Custom callsign in glow-in-the-dark. PLEASE INCLUDE YOUR RADIO AND BATTERY MODEL IN THE NOTES AT CHECKOUT.",
+    "note": "Made to order. Custom callsign in glow-in-the-dark. Please enter your radio and battery model below.",
     "badges": [
       "Made to Order",
       "Custom Callsign",
@@ -300,7 +317,18 @@
     "tiktok": "https://www.tiktok.com/@n2cfx/video/7604665291943054622",
     "images": [
       "images/24F56103-BD9E-4191-854A-67614690D28E_1_201_a.jpeg"
-    ]
+    ],
+    "callsign": true,
+    "text_options": [
+      {
+        "key": "radio_battery",
+        "label": "Radio & battery model",
+        "placeholder": "e.g. APX 900 + PMNN4491C",
+        "required": true,
+        "maxlength": 60
+      }
+    ],
+    "featured_order": 4
   },
   {
     "id": "r7-cupholder",
@@ -319,7 +347,9 @@
     "tiktok": "https://www.tiktok.com/@n2cfx/video/7603434974557015326",
     "images": [
       "images/63B5E171-C05F-4391-8B0B-16D1B8319C75_1_105_c.jpeg"
-    ]
+    ],
+    "callsign": true,
+    "featured_order": 5
   },
   {
     "id": "xpr7550-cupholder",
@@ -340,7 +370,9 @@
     "tiktok": "https://www.tiktok.com/@n2cfx/video/7604665291943054622",
     "images": [
       "images/3A679986-23CA-4666-BBE3-BD70255B6A45_1_201_a.jpeg"
-    ]
+    ],
+    "callsign": true,
+    "featured_order": 6
   },
   {
     "id": "xpr3300-cupholder",
@@ -361,7 +393,9 @@
     "images": [
       "images/XPR3300.JPG",
       "images/95E8BB77-39EA-4123-BE25-4BDED7FCBB22.jpeg"
-    ]
+    ],
+    "callsign": true,
+    "featured_order": 12
   },
   {
     "id": "xpr3500-cupholder",
@@ -382,7 +416,9 @@
     "images": [
       "images/XPR3500.JPG",
       "images/8E15CA01-13BA-4A32-B76E-DE313B15E52D.jpeg"
-    ]
+    ],
+    "callsign": true,
+    "featured_order": 13
   },
   {
     "id": "xts5000-cupholder",
@@ -400,16 +436,15 @@
     ],
     "images": [
       "images/XTS5000.JPG"
-    ]
+    ],
+    "callsign": true,
+    "featured_order": 14
   },
-   {
+  {
     "id": "motorola-minitorvi",
     "category": "radio",
     "name": "Cup Holder for Motorola Minitor VI",
     "price": 42,
-    "compatible_batteries": [
-      "standard battery"
-    ],
     "note": "Made to order. Custom callsign in glow-in-the-dark.",
     "badges": [
       "Made to Order",
@@ -421,14 +456,80 @@
       "images/IMG_2709.jpg",
       "images/IMG_2710.jpg",
       "images/IMG_2711.jpg"
-    ]
+    ],
+    "callsign": true,
+    "featured_order": 7
+  },
+  {
+    "id": "baofeng-dm32uv-cupholder",
+    "category": "radio",
+    "name": "Cup Holder for Baofeng DM-32UV",
+    "price": 39,
+    "note": "Made to order. Custom callsign in glow-in-the-dark. Pictures and demo video coming soon.",
+    "badges": [
+      "New",
+      "Made to Order",
+      "Custom Callsign",
+      "Glow-in-the-Dark Callsign"
+    ],
+    "callsign": true,
+    "images": [
+      "images/coming-soon.jpg"
+    ],
+    "featured_order": 8
+  },
+  {
+    "id": "radtel-rt950pro-cupholder",
+    "category": "radio",
+    "name": "Cup Holder for Radtel RT-950 Pro (and identical models)",
+    "price": 39,
+    "note": "Made to order. Custom callsign in glow-in-the-dark. Also fits the same radio sold under other brand names or model numbers. Enter your exact model below and I’ll confirm the fit. Pictures and demo video coming soon.",
+    "badges": [
+      "New",
+      "Made to Order",
+      "Custom Callsign",
+      "Glow-in-the-Dark Callsign"
+    ],
+    "callsign": true,
+    "text_options": [
+      {
+        "key": "radio_model",
+        "label": "Your radio model (if not RT-950 Pro)",
+        "short": "Radio model",
+        "placeholder": "Leave blank for RT-950 Pro",
+        "required": false,
+        "maxlength": 40
+      }
+    ],
+    "images": [
+      "images/coming-soon.jpg"
+    ],
+    "featured_order": 9
+  },
+  {
+    "id": "vgc-vrn76-cupholder",
+    "category": "radio",
+    "name": "Cup Holder for VGC VR-N76",
+    "price": 39,
+    "note": "Made to order. Custom callsign in glow-in-the-dark. Pictures and demo video coming soon.",
+    "badges": [
+      "New",
+      "Made to Order",
+      "Custom Callsign",
+      "Glow-in-the-Dark Callsign"
+    ],
+    "callsign": true,
+    "images": [
+      "images/coming-soon.jpg"
+    ],
+    "featured_order": 10
   },
   {
     "id": "radio-custom-generic",
     "category": "radio",
     "name": "Custom Radio Cup Holder (Made to Order)",
     "price": 75,
-    "note": "Made to order. If you don’t see your radio listed, add this item and include details in the notes at checkout (radio model + what you want). Cup holders will be designed to your exact needs. Lead times will vary depending on the radio model.",
+    "note": "Made to order. Don’t see your radio? Enter your radio and battery model below, plus anything else in the order notes. I’ll email you to confirm the details before printing. Custom designs can take up to 10 business days.",
     "badges": [
       "Made to Order",
       "Custom Callsign",
@@ -436,32 +537,44 @@
     ],
     "images": [
       "images/Kenwood&APX_CupholderLOGO.png"
+    ],
+    "callsign": true,
+    "text_options": [
+      {
+        "key": "radio_battery",
+        "label": "Radio & battery model",
+        "placeholder": "e.g. APX 900 + PMNN4491C",
+        "required": true,
+        "maxlength": 60
+      }
+    ],
+    "featured_order": 15,
+    "lead_time": "Ships in up to 10 business days"
+  },
+  {
+    "id": "LUMINTOP-FWAA-2026",
+    "category": "flashlight",
+    "name": "GITD Triple Emitter Gasket for Lumintop FWAA 2026",
+    "price": 35,
+    "note": "Choose model and color from the options.",
+    "badges": [
+      "Glow-in-the-Dark"
+    ],
+    "variants": {
+      "colors": [
+        "Green",
+        "Blue",
+        "Red-Orange"
+      ]
+    },
+    "tiktok": "https://www.tiktok.com/@electricalflo3d/video/7625877344275762462",
+    "images": [
+      "images/LumintopFWAA_1.jpg",
+      "images/LumintopFWAA_2.jpg",
+      "images/LumintopFWAA_3.jpg",
+      "images/LumintopFWAA_4.jpg"
     ]
   },
- {
-  "id": "LUMINTOP-FWAA-2026",
-  "category": "flashlight",
-  "name": "GITD Triple Emitter Gasket for Lumintop FWAA 2026",
-  "price": 35,
-  "note": "Choose model and color from the options.",
-  "badges": [
-    "Glow-in-the-Dark"
-  ],
-  "variants": {
-    "colors": [
-      "Green",
-      "Blue",
-      "Red-Orange"
-    ]
-  },
-   "tiktok": "https://www.tiktok.com/@electricalflo3d/video/7625877344275762462",
-  "images": [
-    "images/LumintopFWAA_1.jpg",
-    "images/LumintopFWAA_2.jpg",
-    "images/LumintopFWAA_3.jpg",
-    "images/LumintopFWAA_4.jpg"
-  ]
-},
   {
     "id": "okluma-gitd-tailrings",
     "category": "flashlight",
@@ -617,7 +730,7 @@
     "images": [
       "images/GITD_Orings.jpg"
     ]
-    },
+  },
   {
     "id": "okluma-DC0-Engine-Removal-Tool",
     "category": "flashlight",
@@ -630,7 +743,7 @@
     "images": [
       "images/DC0_Engine_Removal.jpg"
     ]
-    },
+  },
   {
     "id": "okluma-DC1-Engine-Removal-Tool",
     "category": "flashlight",
@@ -643,26 +756,26 @@
     "images": [
       "images/DC1_2025_Engine_Removal_Tool.jpg"
     ]
-        },
+  },
   {
     "id": "okluma-DC2-disassemble-Tools",
     "category": "flashlight",
     "name": "DC2 2025 Disassembly Tools",
     "price": 90,
-    "note": "Easily disasemble your 2025 DC2 with these 3 tools. Sold as a package",
+    "note": "Easily disassemble your 2025 DC2 with these 3 tools. Sold as a package.",
     "badges": [
       "Okluma Compatible"
     ],
     "images": [
       "images/DC2_2025_Disassembly_Tools.jpg"
     ]
-           },
+  },
   {
     "id": "okluma-DC2-OG-Removal-Tool",
     "category": "flashlight",
     "name": "DC2 OG (2020) Engine Removal Tool",
     "price": 39,
-    "note": "Easily remove the engine on your OG DC2 (2020)",
+    "note": "Easily remove the engine on your OG DC2 (2020).",
     "badges": [
       "Okluma Compatible"
     ],
