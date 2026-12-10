@@ -45,16 +45,66 @@
 
     .brandHome{ display:flex; align-items:center; gap:14px; color:inherit; text-decoration:none; }
 
-    /* Intro at the top of the shop */
-    .shopHero{ margin:4px 0 18px; }
-    .shopHero h2{ margin:0 0 6px; font-size:26px; line-height:1.2; }
-    .shopHero p{ margin:0; color:var(--muted); line-height:1.5; max-width:760px; }
-    .shopHeroChips{ display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
-    .shopHeroChips span{
-      padding:6px 11px; border:1px solid var(--border); border-radius:999px;
-      background:var(--card); font-size:13px; font-weight:650;
+    /* Top of the shop */
+    .shopHero{ margin:4px 0 22px; display:flex; flex-direction:column; gap:18px; }
+    .heroGrid{ display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr); gap:22px; align-items:center;
+      padding:22px; border:1px solid var(--border); border-radius:22px;
+      background:radial-gradient(120% 140% at 100% 0%, rgba(0,230,118,.14), rgba(21,26,34,.96) 55%); }
+    .heroEyebrow{ display:block; color:var(--accent); font-size:12px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; margin-bottom:8px; }
+    .heroText h2{ margin:0 0 10px; font-size:34px; line-height:1.12; }
+    .heroText p{ margin:0; color:var(--muted); line-height:1.55; max-width:620px; }
+    .heroActions{ display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
+    .heroActions .primary, .heroActions .ghost{ padding:12px 18px; font-size:15px; text-decoration:none; display:inline-flex; align-items:center; }
+    .shopHeroChips{ display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+    .shopHeroChips span{ padding:6px 11px; border:1px solid var(--border); border-radius:999px; background:var(--card); font-size:13px; font-weight:650; }
+    .heroPhoto{ display:block; border-radius:18px; overflow:hidden; aspect-ratio:4 / 5; max-height:420px; justify-self:end; width:100%; max-width:340px;
+      box-shadow:0 0 0 1px rgba(0,230,118,.35), 0 18px 50px rgba(0,230,118,.12); }
+    .heroPhoto img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+    .howItWorks{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+    .howItWorks li{ display:flex; gap:12px; align-items:flex-start; padding:14px; border:1px solid var(--border); border-radius:16px; background:var(--card); }
+    .howItWorks strong{ flex:0 0 auto; width:30px; height:30px; border-radius:50%; display:grid; place-items:center;
+      background:rgba(0,230,118,.14); color:var(--accent); border:1px solid rgba(0,230,118,.5); font-size:14px; }
+    .howItWorks h3{ margin:2px 0 4px; font-size:15px; }
+    .howItWorks p{ margin:0; color:var(--muted); font-size:13px; line-height:1.45; }
+
+    .catTiles{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+    .catTile{ position:relative; padding:0; border:1px solid var(--border); border-radius:16px; overflow:hidden; cursor:pointer;
+      background:#0b0d11; color:var(--text); aspect-ratio:16 / 9; text-align:left; }
+    .catTile img{ width:100%; height:100%; object-fit:cover; object-position:center 60%; display:block; opacity:.75; transition:opacity .2s, transform .3s; }
+    .catTile span{ position:absolute; inset:auto 0 0 0; padding:12px 14px; background:linear-gradient(transparent, rgba(0,0,0,.85)); display:flex; flex-direction:column; }
+    .catTile strong{ font-size:16px; }
+    .catTile em{ font-style:normal; color:var(--muted); font-size:12.5px; }
+    .catTile:hover{ border-color:rgba(0,230,118,.6); }
+    .catTile:hover img{ opacity:.95; transform:scale(1.03); }
+
+    .builds h3{ margin:0 0 10px; font-size:16px; }
+    .buildStrip{ display:grid; grid-template-columns:repeat(5,1fr); gap:10px; }
+    .buildStrip a{ display:block; border-radius:14px; overflow:hidden; border:1px solid var(--border); aspect-ratio:4 / 5; }
+    .buildStrip img{ width:100%; height:100%; object-fit:cover; display:block; transition:transform .3s; }
+    .buildStrip a:hover img{ transform:scale(1.04); }
+
+    @media (max-width:800px){
+      .heroGrid{ grid-template-columns:1fr; padding:16px; gap:16px; }
+      .heroPhoto{ order:-1; max-width:none; aspect-ratio:1 / 1; max-height:none; justify-self:stretch; }
+      .heroPhoto img{ object-position:center 85%; }
+      .heroText h2{ font-size:25px; }
+      .heroText p{ font-size:15px; }
+      .heroActions{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+      .heroActions .primary, .heroActions .ghost{ justify-content:center; padding:11px 8px; font-size:14px; text-align:center; }
+      .shopHeroChips{ display:none; }
+      .howItWorks{ grid-template-columns:repeat(3,1fr); gap:8px; }
+      .howItWorks li{ flex-direction:column; align-items:center; text-align:center; gap:6px; padding:10px 6px; }
+      .howItWorks h3{ font-size:13px; margin:0; }
+      .howItWorks p{ display:none; }
+      .catTiles{ grid-template-columns:1fr 1fr 1fr; gap:8px; }
+      .catTile{ aspect-ratio:1 / 1; }
+      .catTile strong{ font-size:13px; }
+      .catTile span{ padding:8px; }
+      .buildStrip{ display:flex; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:4px; }
+      .buildStrip a{ flex:0 0 42%; scroll-snap-align:start; }
     }
-    @media (max-width:600px){ .shopHero h2{ font-size:21px; } }
+    @media (prefers-reduced-motion: reduce){ .catTile img, .buildStrip img{ transition:none; } }
 
     /* Lead time line on cards */
     .leadTime{ font-size:12.5px; color:var(--accent); font-weight:650; }
@@ -130,16 +180,60 @@
 
 <main class="wrap">
   <section class="shopHero" id="shopHero">
-    <h2>Radio cup holders that fit like they came with the radio</h2>
-    <p>
-      Precision-fit inserts for Motorola, Kenwood, EF Johnson, Baofeng, Radtel and VGC radios. They drop into a
-      standard vehicle cup holder, keep the radio from rattling and still lift out easily.
-      Your callsign is printed in glow-in-the-dark.
-    </p>
-    <div class="shopHeroChips">
-      <span>Made to order</span>
-      <span>Ships in about 5–7 business days</span>
-      <span>Glow-in-the-dark callsign</span>
+    <div class="heroGrid">
+      <div class="heroText">
+        <span class="heroEyebrow">Precision-fit radio cup holders</span>
+        <h2>Radio cup holders that fit like they came with the radio</h2>
+        <p>
+          Inserts for Motorola, Kenwood, EF Johnson, Baofeng, Radtel and VGC radios. They drop
+          into a standard vehicle cup holder, keep the radio from rattling and still lift out
+          easily. Your callsign is printed in glow-in-the-dark.
+        </p>
+        <div class="heroActions">
+          <button class="primary" type="button" data-hero-cat="radio">Shop radio cup holders</button>
+          <a class="ghost" href="https://www.tiktok.com/@n2cfx" target="_blank" rel="noopener">Watch on TikTok</a>
+        </div>
+        <div class="shopHeroChips">
+          <span>Made to order</span>
+          <span>Ships in about 5–7 business days</span>
+          <span>Glow-in-the-dark callsign</span>
+        </div>
+      </div>
+      <a class="heroPhoto" href="/?item=apx-cupholder" aria-label="See the APX cup holder">
+        <img src="/images/IMG_1090.jpeg" alt="Motorola APX radio in an ElectricalFlo cup holder with the callsign N2CFX glowing green" fetchpriority="high" />
+      </a>
+    </div>
+
+    <ol class="howItWorks" aria-label="How it works">
+      <li><strong>1</strong><div><h3>Pick your radio</h3><p>Choose your model and battery so the fit is exact.</p></div></li>
+      <li><strong>2</strong><div><h3>Add your callsign</h3><p>Printed in glow-in-the-dark green, blue or red-orange.</p></div></li>
+      <li><strong>3</strong><div><h3>Printed &amp; shipped</h3><p>Made to order and ships in about 5–7 business days.</p></div></li>
+    </ol>
+
+    <div class="catTiles">
+      <button type="button" class="catTile" data-hero-cat="radio">
+        <img src="/images/APX_CLIP.jpg" alt="" loading="lazy" style="object-position:center 75%" />
+        <span><strong>Radio cup holders</strong><em id="tileCount-radio"></em></span>
+      </button>
+      <button type="button" class="catTile" data-hero-cat="flashlight">
+        <img src="/images/Quad_Green_TailRings.jpg" alt="" loading="lazy" />
+        <span><strong>Flashlight parts</strong><em id="tileCount-flashlight"></em></span>
+      </button>
+      <button type="button" class="catTile" data-hero-cat="tool-storage">
+        <img src="/images/Mb2-inserts.jpg" alt="" loading="lazy" />
+        <span><strong>Tool storage</strong><em id="tileCount-tool-storage"></em></span>
+      </button>
+    </div>
+
+    <div class="builds">
+      <h3>Customer builds</h3>
+      <div class="buildStrip">
+        <a href="/?item=apx-cupholder"><img src="/images/APXMarshal56.JPG" alt="APX cup holder with a customer callsign" loading="lazy" /></a>
+        <a href="/?item=apxnext-cupholder"><img src="/images/APXNEXT_CLIP2.jpg" alt="APX NEXT cup holder with a customer callsign" loading="lazy" /></a>
+        <a href="/?item=apx-cupholder"><img src="/images/APXLAHN.PNG" alt="APX cup holder with a customer callsign" loading="lazy" /></a>
+        <a href="/?item=apx-cupholder"><img src="/images/APXDonaldRoyce.JPEG" alt="APX cup holder in a vehicle with a customer callsign" loading="lazy" /></a>
+        <a href="/?item=apx-cupholder"><img src="/images/APXCharlieKing.PNG" alt="APX cup holder in a truck with a customer callsign" loading="lazy" /></a>
+      </div>
     </div>
   </section>
 
@@ -606,7 +700,7 @@ function setActiveTab(cat){
   window.history.replaceState({}, "", url.toString());
 
   document.getElementById("toolStorageIntro").hidden = cat !== "tool-storage";
-  document.getElementById("shopHero").hidden = !(cat === "all" || cat === "radio");
+  document.getElementById("shopHero").hidden = cat !== "all";
 
   renderProducts();
 }
@@ -1555,6 +1649,19 @@ async function init(){
 
   document.querySelectorAll(".tabBtn").forEach(btn => {
     btn.addEventListener("click", () => setActiveTab(btn.dataset.cat));
+  });
+
+  // Hero buttons and category tiles
+  ["radio", "flashlight", "tool-storage"].forEach(cat => {
+    const n = PRODUCTS.filter(p => (p.category || "radio") === cat).length;
+    const el = document.getElementById(`tileCount-${cat}`);
+    if (el) el.textContent = `${n} item${n === 1 ? "" : "s"}`;
+  });
+  document.querySelectorAll("[data-hero-cat]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      setActiveTab(btn.dataset.heroCat);
+      document.getElementById("toolbar").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
   });
 
   if (activeItemId) renderProductView();
