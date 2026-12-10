@@ -4,12 +4,13 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-  <title>ElectricalFlo — Shop</title>
-  <meta name="description" content="ElectricalFlo — Custom Radio Gear" />
+  <title>ElectricalFlo — Custom Radio Cup Holders &amp; 3D Printed Gear</title>
+  <meta name="description" content="Precision-fit vehicle cup holders for Motorola, Kenwood and EF Johnson radios with your callsign in glow-in-the-dark, plus 3D printed flashlight and tool storage parts. Made to order." />
+  <link rel="canonical" href="https://electricalflo.com/" id="canonicalLink" />
 
   <!-- OpenGraph (preview when sharing links) -->
-  <meta property="og:title" content="ElectricalFlo — Shop" />
-  <meta property="og:description" content="3D Printed Gear" />
+  <meta property="og:title" content="ElectricalFlo — Custom Radio Cup Holders" />
+  <meta property="og:description" content="Precision-fit cup holders for Motorola &amp; Kenwood radios with your callsign in glow-in-the-dark. Made to order." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://electricalflo.com/" />
   <meta property="og:image" content="https://electricalflo.com/images/og-radio.jpg" />
@@ -41,17 +42,65 @@
       gap:10px;
       flex-wrap:wrap;
     }
+
+    .brandHome{ display:flex; align-items:center; gap:14px; color:inherit; text-decoration:none; }
+
+    /* Intro at the top of the shop */
+    .shopHero{ margin:4px 0 18px; }
+    .shopHero h2{ margin:0 0 6px; font-size:26px; line-height:1.2; }
+    .shopHero p{ margin:0; color:var(--muted); line-height:1.5; max-width:760px; }
+    .shopHeroChips{ display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+    .shopHeroChips span{
+      padding:6px 11px; border:1px solid var(--border); border-radius:999px;
+      background:var(--card); font-size:13px; font-weight:650;
+    }
+    @media (max-width:600px){ .shopHero h2{ font-size:21px; } }
+
+    /* Lead time line on cards */
+    .leadTime{ font-size:12.5px; color:var(--accent); font-weight:650; }
+
+    /* Product links on cards */
+    .card h3 a{ color:inherit; text-decoration:none; }
+    .card h3 a:hover{ text-decoration:underline; }
+    .thumb a{ display:block; width:100%; height:100%; }
+    .thumb a img{ cursor:pointer; }
+
+    [hidden]{ display:none !important; }
+    .variantWrap > .full{ grid-column:1 / -1; }
+    .variantField span.req{ display:inline; color:var(--accent); font-size:inherit; margin:0; }
+    .variantField input::placeholder{ text-transform:none; }
+
+    /* Single product view */
+    .productView{ display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:24px; align-items:start; }
+    .productView .backLink{ grid-column:1 / -1; color:var(--muted); text-decoration:none; font-size:14px; }
+    .productView .backLink:hover{ color:var(--text); }
+    .pvGallery .thumb{ border-radius:18px; border:1px solid var(--border); aspect-ratio:1 / 1; }
+    .pvGallery .thumb img{ cursor:zoom-in; }
+    .pvGallery .thumbStrip{ padding:10px 0 0; }
+    .pvInfo{ display:flex; flex-direction:column; gap:12px; }
+    .pvInfo h2{ margin:0; font-size:26px; line-height:1.2; }
+    .pvInfo .price{ font-size:22px; }
+    .pvInfo .noteLine{ font-size:15px; line-height:1.55; }
+    .pvActions{ display:flex; flex-direction:column; gap:8px; }
+    @media (max-width:800px){
+      .productView{ grid-template-columns:1fr; gap:16px; }
+      .pvInfo h2{ font-size:22px; }
+    }
+
+    .disclaimer{ max-width:900px; margin:6px auto 0; color:var(--muted); font-size:12px; line-height:1.5; }
   </style>
 </head>
 <body>
 
 <header class="header">
   <div class="brandWrap">
-    <img src="images/Logo.png" alt="ElectricalFlo Logo" class="logo" />
-    <div class="brand">
-      <h1>ElectricalFlo</h1>
-      <p>3D Printed Gear</p>
-    </div>
+    <a class="brandHome" href="/">
+      <img src="/images/Logo.png" alt="ElectricalFlo Logo" class="logo" />
+      <div class="brand">
+        <h1>ElectricalFlo</h1>
+        <p>3D Printed Gear</p>
+      </div>
+    </a>
   </div>
 
   <div class="headerRight">
@@ -63,7 +112,7 @@
         <button class="tabBtn" id="tabToolStorage" type="button" data-cat="tool-storage">Tool Storage</button>
       </nav>
 
-      <a class="miniNavLink" href="videos/">Video Gallery</a>
+      <a class="miniNavLink" href="/videos/">Video Gallery</a>
       <a class="miniNavLink" href="/faq/">FAQ</a>
       <a class="miniNavLink" href="/Contact/">Contact</a>
 
@@ -75,7 +124,23 @@
 </header>
 
 <main class="wrap">
-  <section class="toolbar">
+  <section class="shopHero" id="shopHero">
+    <h2>Radio cup holders that fit like they came with the radio</h2>
+    <p>
+      Precision-fit inserts for Motorola, Kenwood, EF Johnson, Baofeng, Radtel and VGC radios. They drop into a
+      standard vehicle cup holder, keep the radio from rattling and still lift out easily.
+      Your callsign is printed in glow-in-the-dark.
+    </p>
+    <div class="shopHeroChips">
+      <span>Made to order</span>
+      <span>Ships in about 5–7 business days</span>
+      <span>Glow-in-the-dark callsign</span>
+    </div>
+  </section>
+
+  <section class="productView" id="productView" hidden></section>
+
+  <section class="toolbar" id="toolbar">
     <input id="search" placeholder="Search items…" />
     <select id="sort">
       <option value="featured">Sort: Featured</option>
@@ -147,7 +212,7 @@
 
       <label class="field">
         <span>Notes (customization, etc.)</span>
-        <textarea id="orderNotes" rows="3" placeholder="Example: callsign N2CFX, preferred color, etc."></textarea>
+        <textarea id="orderNotes" rows="3" placeholder="Anything else I should know about your order"></textarea>
       </label>
 
       <label class="field">
@@ -222,9 +287,14 @@
 const WEBAPP_URL = "https://electricalflo.com/api/order";
 const SHARED_SECRET = "sfoshdfsjknfsldneuqdghaiudbdijfbkjfbaoshdEBFDJBFSJDFB";
 
+const DEFAULT_LEAD_TIME = "Ships in about 5–7 business days";
+const GLOW_COLORS = ["Green", "Blue", "Red-Orange"];
+const CALLSIGN_MAXLENGTH = 16;
+
 /* ================= STATE ================= */
 let PRODUCTS = [];
 let activeCategory = "all"; // all | radio | flashlight | tool-storage
+let activeItemId = null;     // set when viewing a single product (?item=...)
 
 let cart = JSON.parse(localStorage.getItem("cart_v2") || "[]");
 /*
@@ -239,6 +309,19 @@ let cart = JSON.parse(localStorage.getItem("cart_v2") || "[]");
 
 const money = n => `$${Number(n).toFixed(2)}`;
 
+function esc(value){
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function productUrl(p){
+  return `/?item=${encodeURIComponent(p.id)}`;
+}
+
 /* ================= HELPERS ================= */
 function getProductImages(p){
   if (Array.isArray(p.images) && p.images.length) return p.images;
@@ -247,36 +330,75 @@ function getProductImages(p){
 }
 
 function getProductOptionFields(product){
+  const fields = [];
   const configuredOptions = Array.isArray(product.options)
     ? product.options
     : (Array.isArray(product.variants?.options) ? product.variants.options : []);
 
   if (configuredOptions.length){
-    return configuredOptions
+    configuredOptions
       .map(option => ({
         ...option,
         choices: Array.isArray(option?.choices) ? option.choices : product.option_choices
       }))
       .filter(option => option && option.key && Array.isArray(option.choices) && option.choices.length)
-      .map(option => ({
+      .forEach(option => fields.push({
+        type: "select",
+        required: true,
         key: String(option.key),
         label: String(option.label || option.key),
         choices: option.choices.map(choice => String(choice)),
         placeholder: String(option.placeholder || "")
       }));
+  } else {
+    // Backward compatibility for the existing flashlight products.
+    const models = Array.isArray(product.variants?.models) ? product.variants.models : [];
+    const colors = Array.isArray(product.variants?.colors) ? product.variants.colors : [];
+
+    if (models.length){
+      fields.push({ type: "select", required: true, key: "model", label: "Model", choices: models });
+    }
+
+    if (colors.length){
+      fields.push({ type: "select", required: true, key: "color", label: "Color", choices: colors });
+    }
   }
 
-  // Backward compatibility for the existing flashlight products.
-  const fields = [];
-  const models = Array.isArray(product.variants?.models) ? product.variants.models : [];
-  const colors = Array.isArray(product.variants?.colors) ? product.variants.colors : [];
-
-  if (models.length){
-    fields.push({ key: "model", label: "Model", choices: models });
+  // Radio cup holders: callsign + glow color right on the card.
+  if (product.callsign){
+    fields.push({
+      type: "text",
+      required: false,
+      key: "callsign",
+      label: "Callsign or name (optional)",
+      short: "Callsign",
+      placeholder: "e.g. N2CFX",
+      maxlength: CALLSIGN_MAXLENGTH,
+      transform: "upper"
+    });
+    fields.push({
+      type: "select",
+      required: false,
+      key: "glow",
+      label: "Glow color",
+      choices: GLOW_COLORS
+    });
   }
 
-  if (colors.length){
-    fields.push({ key: "color", label: "Color", choices: colors });
+  // Extra free-text boxes (radio/battery model, etc.)
+  if (Array.isArray(product.text_options)){
+    product.text_options
+      .filter(option => option && option.key)
+      .forEach(option => fields.push({
+        type: "text",
+        full: true,
+        required: !!option.required,
+        key: String(option.key),
+        label: String(option.label || option.key),
+        short: option.short ? String(option.short) : "",
+        placeholder: String(option.placeholder || ""),
+        maxlength: Number(option.maxlength) || 60
+      }));
   }
 
   return fields;
@@ -294,9 +416,14 @@ function getCurrentSelection(product){
   const selections = {};
 
   getProductOptionFields(product).forEach(option => {
-    const select = document.getElementById(`option-${product.id}-${option.key}`);
-    selections[option.key] = select ? select.value : "";
+    const input = document.getElementById(`option-${product.id}-${option.key}`);
+    let value = input ? String(input.value || "").trim() : "";
+    if (option.transform === "upper") value = value.toUpperCase();
+    selections[option.key] = value;
   });
+
+  // Glow color only matters when there is a callsign.
+  if ("glow" in selections && !selections.callsign) delete selections.glow;
 
   return selections;
 }
@@ -305,7 +432,7 @@ function getSelectionDisplayParts(item, includeLabels = true){
   const selections = item?.selections || {};
   const product = PRODUCTS.find(product => product.id === item.id);
   const fields = product ? getProductOptionFields(product) : [];
-  const labelsByKey = Object.fromEntries(fields.map(field => [field.key, field.label]));
+  const labelsByKey = Object.fromEntries(fields.map(field => [field.key, field.short || field.label]));
 
   return Object.entries(selections)
     .filter(([, value]) => value !== undefined && value !== null && String(value).trim() !== "")
@@ -360,6 +487,11 @@ function renderCartCount(){
 }
 
 function setActiveTab(cat){
+  if (activeItemId){
+    window.location.href = cat === "all" ? "/" : `/?cat=${encodeURIComponent(cat)}`;
+    return;
+  }
+
   activeCategory = cat;
 
   document.querySelectorAll(".tabBtn").forEach(btn => {
@@ -372,6 +504,7 @@ function setActiveTab(cat){
   window.history.replaceState({}, "", url.toString());
 
   document.getElementById("toolStorageIntro").hidden = cat !== "tool-storage";
+  document.getElementById("shopHero").hidden = !(cat === "all" || cat === "radio");
 
   renderProducts();
 }
@@ -382,6 +515,8 @@ function initCategoryFromURL(){
   const cat = (url.searchParams.get("cat") || "").toLowerCase();
   if (cat === "radio" || cat === "flashlight" || cat === "tool-storage") activeCategory = cat;
   else activeCategory = "all";
+
+  activeItemId = url.searchParams.get("item") || null;
 }
 
 /* ================= PRODUCTS FILTER/SORT ================= */
@@ -402,7 +537,7 @@ function getFilteredSortedProducts(){
         p.note || "",
         (p.badges || []).join(" "),
         (p.compatible_batteries || []).join(" "),
-        getProductOptionFields(p).flatMap(option => [option.label, ...option.choices]).join(" "),
+        getProductOptionFields(p).flatMap(option => [option.label, ...(option.choices || [])]).join(" "),
         p.tiktok ? "Seen on TikTok" : ""
       ].join(" ").toLowerCase();
 
@@ -426,7 +561,7 @@ function renderOptionChoices(choices){
   );
 
   const options = values => values
-    .map(choice => `<option value="${choice}">${choice}</option>`)
+    .map(choice => `<option value="${esc(choice)}">${esc(choice)}</option>`)
     .join("");
 
   if (!single.length && !dual.length) return options(other);
@@ -438,8 +573,90 @@ function renderOptionChoices(choices){
   `;
 }
 
+/* ================= SHARED PRODUCT PIECES ================= */
+function getLeadTime(p){
+  if (p.lead_time) return p.lead_time;
+  const badges = Array.isArray(p.badges) ? p.badges : [];
+  return badges.some(b => /made to order/i.test(b)) ? DEFAULT_LEAD_TIME : "";
+}
+
+function renderBadges(p){
+  const badges = getDisplayBadges(p);
+  if (!badges.length) return "";
+  return `
+    <div class="badgeRow">
+      ${badges.map(b => {
+        const isGlow = /glow/i.test(b);
+        return `<span class="badge ${isGlow ? "badge--glow" : ""}">${esc(b)}</span>`;
+      }).join("")}
+    </div>
+  `;
+}
+
+function renderCompatLine(p){
+  return Array.isArray(p.compatible_batteries) && p.compatible_batteries.length
+    ? `<div class="compatLine"><strong>Compatible Batteries:</strong> ${esc(p.compatible_batteries.join(", "))}</div>`
+    : "";
+}
+
+function renderOptionFields(p){
+  const optionFields = getProductOptionFields(p);
+  if (!optionFields.length) return "";
+
+  return `
+    <div class="variantWrap">
+      ${optionFields.map(option => {
+        const id = `option-${p.id}-${option.key}`;
+        const label = `${esc(option.label)}${option.required && option.type === "text" ? ' <span class="req">*</span>' : ""}`;
+
+        if (option.type === "text"){
+          return `
+            <label class="variantField ${option.full ? "full" : ""}">
+              <span>${label}</span>
+              <input
+                id="${esc(id)}"
+                type="text"
+                maxlength="${option.maxlength || 60}"
+                placeholder="${esc(option.placeholder || "")}"
+                autocomplete="off"
+                ${option.transform === "upper" ? 'autocapitalize="characters" style="text-transform:uppercase"' : ""}
+              />
+            </label>
+          `;
+        }
+
+        return `
+          <label class="variantField">
+            <span>${label}</span>
+            <select id="${esc(id)}">
+              ${option.placeholder ? `<option value="" disabled selected>${esc(option.placeholder)}</option>` : ""}
+              ${renderOptionChoices(option.choices)}
+            </select>
+          </label>
+        `;
+      }).join("")}
+      ${p.selection_help ? `<p class="selectionHelp full">${esc(p.selection_help)}</p>` : ""}
+    </div>
+  `;
+}
+
+function renderThumbStrip(p, imgs){
+  if (imgs.length <= 1) return "";
+  return `
+    <div class="thumbStrip">
+      ${imgs.map((src, i) => `
+        <button class="thumbBtn ${i===0?"active":""}" type="button" onclick="swapImg('${esc(p.id)}', ${i})" aria-label="View image ${i+1}">
+          <img src="${esc(src)}" alt="" loading="lazy">
+        </button>
+      `).join("")}
+    </div>
+  `;
+}
+
 /* ================= RENDER PRODUCTS ================= */
 function renderProducts(){
+  if (activeItemId) return; // single product view is showing
+
   const grid = document.getElementById("grid");
   const list = getFilteredSortedProducts();
 
@@ -451,75 +668,39 @@ function renderProducts(){
   grid.innerHTML = list.map(p => {
     const imgs = getProductImages(p);
     const firstImg = imgs[0] || "";
-    const badges = getDisplayBadges(p);
-
-    const optionFields = getProductOptionFields(p);
-
-    const compatLine = Array.isArray(p.compatible_batteries) && p.compatible_batteries.length
-      ? `<div class="compatLine"><strong>Compatible Batteries:</strong> ${p.compatible_batteries.join(", ")}</div>`
-      : "";
+    const url = productUrl(p);
+    const leadTime = getLeadTime(p);
 
     return `
       <article class="card">
         <div class="thumb">
-          <img
-            src="${firstImg}"
-            alt="${p.name || "Item"}"
-            id="img-${p.id}"
-            loading="lazy"
-            onclick="openLightbox('${p.id}', 0)"
-          />
+          <a href="${url}" aria-label="${esc(p.name || "Item")} details">
+            <img src="${esc(firstImg)}" alt="${esc(p.name || "Item")}" id="img-${esc(p.id)}" loading="lazy" />
+          </a>
         </div>
 
-        ${imgs.length > 1 ? `
-          <div class="thumbStrip">
-            ${imgs.map((src, i) => `
-              <button class="thumbBtn ${i===0?"active":""}" type="button" onclick="swapImg('${p.id}', ${i})" aria-label="View image ${i+1}">
-                <img src="${src}" alt="">
-              </button>
-            `).join("")}
-          </div>
-        ` : ""}
+        ${renderThumbStrip(p, imgs)}
 
         <div class="cardBody">
           <div class="titleRow">
-            <h3>${p.name || "Untitled item"}</h3>
-            ${badges.length ? `
-              <div class="badgeRow">
-                ${badges.map(b => {
-                  const isGlow = /glow/i.test(b);
-                  return `<span class="badge ${isGlow ? "badge--glow" : ""}">${b}</span>`;
-                }).join("")}
-              </div>
-            ` : ""}
+            <h3><a href="${url}">${esc(p.name || "Untitled item")}</a></h3>
+            ${renderBadges(p)}
           </div>
 
-          ${p.note ? `<div class="noteLine">${p.note}</div>` : ""}
-          ${compatLine}
+          ${p.note ? `<div class="noteLine">${esc(p.note)}</div>` : ""}
+          ${renderCompatLine(p)}
 
           <div class="metaRow">
             <span class="price">${money(p.price || 0)}</span>
           </div>
+          ${leadTime ? `<div class="leadTime">${esc(leadTime)}</div>` : ""}
 
-          ${optionFields.length ? `
-            <div class="variantWrap">
-              ${optionFields.map(option => `
-                <label class="variantField">
-                  <span>${option.label}</span>
-                  <select id="option-${p.id}-${option.key}">
-                    ${option.placeholder ? `<option value="" disabled selected>${option.placeholder}</option>` : ""}
-                    ${renderOptionChoices(option.choices)}
-                  </select>
-                </label>
-              `).join("")}
-              ${p.selection_help ? `<p class="selectionHelp">${p.selection_help}</p>` : ""}
-            </div>
-          ` : ""}
+          ${renderOptionFields(p)}
 
-          <button class="primary" type="button" onclick="addToCart('${p.id}')">Add to cart</button>
+          <button class="primary" type="button" onclick="addToCart('${esc(p.id)}')">Add to cart</button>
 
           ${p.tiktok ? `
-            <button class="ghost" type="button" onclick="openTikTok('${p.id}')">
+            <button class="ghost" type="button" onclick="openTikTok('${esc(p.id)}')">
               Watch demo
             </button>
           ` : ""}
@@ -529,16 +710,103 @@ function renderProducts(){
   }).join("");
 }
 
+/* ================= SINGLE PRODUCT VIEW ================= */
+function setMeta(selector, attr, value){
+  const el = document.querySelector(selector);
+  if (el) el.setAttribute(attr, value);
+}
+
+function renderProductView(){
+  const view = document.getElementById("productView");
+  const p = PRODUCTS.find(x => x.id === activeItemId);
+
+  document.getElementById("shopHero").hidden = true;
+  document.getElementById("toolbar").hidden = true;
+  document.getElementById("toolStorageIntro").hidden = true;
+  document.getElementById("grid").hidden = true;
+  document.querySelectorAll(".tabBtn").forEach(btn => btn.classList.remove("active"));
+  view.hidden = false;
+
+  if (!p){
+    view.innerHTML = `
+      <a class="backLink" href="/">← Back to all products</a>
+      <p class="empty">Sorry, that product isn’t available anymore.</p>
+    `;
+    return;
+  }
+
+  const imgs = getProductImages(p);
+  const firstImg = imgs[0] || "";
+  const leadTime = getLeadTime(p);
+  const cat = p.category || "radio";
+  const catName = { radio: "Radio", flashlight: "Flashlight", "tool-storage": "Tool Storage" }[cat] || "All";
+  const shareUrl = `https://electricalflo.com${productUrl(p)}`;
+
+  // Title, description and link previews for this product
+  const desc = [p.note, p.compatible_batteries?.length ? `Compatible batteries: ${p.compatible_batteries.join(", ")}.` : ""]
+    .filter(Boolean).join(" ").slice(0, 300);
+  document.title = `${p.name} — ElectricalFlo`;
+  setMeta('meta[name="description"]', "content", desc || p.name);
+  setMeta('meta[property="og:title"]', "content", p.name);
+  setMeta('meta[property="og:description"]', "content", desc || p.name);
+  setMeta('meta[property="og:url"]', "content", shareUrl);
+  if (firstImg) setMeta('meta[property="og:image"]', "content", `https://electricalflo.com/${firstImg.replace(/^\//, "")}`);
+  setMeta("#canonicalLink", "href", shareUrl);
+
+  view.innerHTML = `
+    <a class="backLink" href="/?cat=${encodeURIComponent(cat)}">← Back to ${esc(catName)} products</a>
+
+    <div class="pvGallery card">
+      <div class="thumb">
+        <img src="${esc(firstImg)}" alt="${esc(p.name || "Item")}" id="img-${esc(p.id)}" onclick="openLightbox('${esc(p.id)}', currentImgIndex['${esc(p.id)}'] || 0)" />
+      </div>
+      ${renderThumbStrip(p, imgs)}
+    </div>
+
+    <div class="pvInfo">
+      <h2>${esc(p.name)}</h2>
+      ${renderBadges(p)}
+      <span class="price">${money(p.price || 0)}</span>
+      ${leadTime ? `<div class="leadTime">${esc(leadTime)}</div>` : ""}
+      ${p.note ? `<div class="noteLine">${esc(p.note)}</div>` : ""}
+      ${renderCompatLine(p)}
+
+      ${renderOptionFields(p)}
+
+      <div class="pvActions">
+        <button class="primary" type="button" onclick="addToCart('${esc(p.id)}')">Add to cart</button>
+        ${p.tiktok ? `<button class="ghost" type="button" onclick="openTikTok('${esc(p.id)}')">Watch demo</button>` : ""}
+        <button class="ghost" type="button" id="shareBtn">Share this product</button>
+      </div>
+    </div>
+  `;
+
+  document.getElementById("shareBtn").addEventListener("click", async () => {
+    const btn = document.getElementById("shareBtn");
+    try{
+      if (navigator.share){
+        await navigator.share({ title: p.name, url: shareUrl });
+        return;
+      }
+      await navigator.clipboard.writeText(shareUrl);
+      btn.textContent = "Link copied!";
+      setTimeout(() => { btn.textContent = "Share this product"; }, 2000);
+    }catch{ /* user closed the share sheet */ }
+  });
+}
+
 /* ================= CART ================= */
 function addToCart(productId){
   const p = PRODUCTS.find(x => x.id === productId);
   if (!p) return;
 
   const sel = getCurrentSelection(p);
-  const missingOption = getProductOptionFields(p).find(option => !sel[option.key]);
+  const missingOption = getProductOptionFields(p).find(option => option.required && !sel[option.key]);
 
   if (missingOption){
-    alert(`Please select ${missingOption.label}.`);
+    const verb = missingOption.type === "text" ? "enter" : "select";
+    alert(`Please ${verb} ${missingOption.label}.`);
+    document.getElementById(`option-${p.id}-${missingOption.key}`)?.focus();
     return;
   }
 
@@ -560,6 +828,13 @@ function addToCart(productId){
 
   saveCart();
   renderCart();
+  flashAdded();
+}
+
+function flashAdded(){
+  const pill = document.getElementById("cartCount");
+  if (!pill) return;
+  pill.animate?.([{ transform: "scale(1)" }, { transform: "scale(1.5)" }, { transform: "scale(1)" }], { duration: 400 });
 }
 
 function decFromCart(key){
@@ -602,24 +877,24 @@ function renderCart(){
     return;
   }
 
-  box.innerHTML = cart.map(i => {
+  box.innerHTML = cart.map((i, idx) => {
     const selBits = getSelectionDisplayParts(i, true);
-    const selLine = selBits.length ? `<div class="muted">${selBits.join(" • ")}</div>` : "";
+    const selLine = selBits.length ? `<div class="muted">${esc(selBits.join(" • "))}</div>` : "";
 
     return `
       <div class="cartRow">
         <div class="cartTop">
-          <strong>${i.name}</strong>
-          <button class="link" type="button" onclick="removeFromCart('${i.key}')">Remove</button>
+          <strong>${esc(i.name)}</strong>
+          <button class="link" type="button" onclick="removeFromCart(cart[${idx}].key)">Remove</button>
         </div>
         ${selLine}
         <div class="muted">${money(i.price)} each</div>
 
         <div class="qtyRow">
           <div class="qty">
-            <button class="iconBtn" type="button" onclick="decFromCart('${i.key}')">−</button>
+            <button class="iconBtn" type="button" onclick="decFromCart(cart[${idx}].key)" aria-label="Decrease quantity">−</button>
             <span>${i.qty}</span>
-            <button class="iconBtn" type="button" onclick="incFromCart('${i.key}')">+</button>
+            <button class="iconBtn" type="button" onclick="incFromCart(cart[${idx}].key)" aria-label="Increase quantity">+</button>
           </div>
           <div class="lineTotal"><strong>${money(i.price * i.qty)}</strong></div>
         </div>
@@ -946,7 +1221,9 @@ function closeDrawer(){
 }
 
 /* ================= IMAGE SWAP (card) ================= */
+const currentImgIndex = {};
 function swapImg(productId, imgIndex){
+  currentImgIndex[productId] = imgIndex;
   const product = PRODUCTS.find(p => p.id === productId);
   if (!product) return;
 
@@ -1118,7 +1395,8 @@ async function init(){
     btn.addEventListener("click", () => setActiveTab(btn.dataset.cat));
   });
 
-  setActiveTab(activeCategory);
+  if (activeItemId) renderProductView();
+  else setActiveTab(activeCategory);
 
   document.getElementById("search").addEventListener("input", renderProducts);
   document.getElementById("sort").addEventListener("change", renderProducts);
@@ -1163,12 +1441,21 @@ window.addToCart = addToCart;
 window.swapImg = swapImg;
 window.openLightbox = openLightbox;
 window.openTikTok = openTikTok;
+window.removeFromCart = removeFromCart;
+window.decFromCart = decFromCart;
+window.incFromCart = incFromCart;
+window.currentImgIndex = currentImgIndex;
 
 init();
 </script>
 <footer class="siteFooter">
   <div class="siteFooterInner">
     <p>© 2026 ElectricalFlo LLC. All rights reserved.</p>
+    <p class="disclaimer">
+      ElectricalFlo makes compatible accessories and is not affiliated with or endorsed by
+      Motorola Solutions, Kenwood, EF Johnson, Baofeng, Radtel, VGC, Okluma, Lumintop, Veto Pro Pac, Klein Tools,
+      Wiha, Vessel or Wera. Product names are used only to describe compatibility.
+    </p>
   </div>
 </footer>
 </body>
