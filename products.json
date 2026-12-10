@@ -196,6 +196,7 @@
     ],
     "note": "Made to order. Custom callsign in glow-in-the-dark. Compatible with both XE and Non-XE versions.",
     "badges": [
+      "Best Seller",
       "Made to Order",
       "Custom Callsign",
       "Glow-in-the-Dark Callsign"
@@ -226,6 +227,7 @@
     ],
     "note": "Made to order. Custom callsign in glow-in-the-dark. Compatible with both XE and Non-XE versions.",
     "badges": [
+      "Best Seller",
       "Made to Order",
       "Custom Callsign",
       "Glow-in-the-Dark Callsign"
@@ -473,18 +475,20 @@
     "compatible_batteries": [
       "BC-32UV (2500mAh)"
     ],
-    "note": "Made to order. Custom callsign in glow-in-the-dark. Pictures and demo video coming soon.",
+    "note": "Made to order. Custom callsign in glow-in-the-dark. Fits the DM-32UV with or without the belt clip.",
     "badges": [
       "New",
       "Made to Order",
       "Custom Callsign",
       "Glow-in-the-Dark Callsign"
     ],
+    "new_until": "2027-02-10",
     "callsign": true,
     "images": [
-      "images/coming-soon.jpg"
+      "images/DM32UV_1.jpg",
+      "images/DM32UV_2.jpg"
     ],
-    "featured_order": 8
+    "featured_order": 0
   },
   {
     "id": "radtel-rt950pro-cupholder",
@@ -501,6 +505,7 @@
       "Custom Callsign",
       "Glow-in-the-Dark Callsign"
     ],
+    "new_until": "2027-02-10",
     "callsign": true,
     "images": [
       "images/coming-soon.jpg"
@@ -522,6 +527,7 @@
       "Custom Callsign",
       "Glow-in-the-Dark Callsign"
     ],
+    "new_until": "2027-02-10",
     "callsign": true,
     "featured_order": 10,
     "images": [

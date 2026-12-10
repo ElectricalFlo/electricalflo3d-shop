@@ -142,6 +142,15 @@
     .addrRow{ display:grid; grid-template-columns:1.4fr 1fr; gap:10px; }
     .field input.invalid, .field select.invalid{ border-color:#ff6b6b; box-shadow:0 0 0 2px rgba(255,107,107,.18); }
 
+    /* New product highlight */
+    .thumb{ position:relative; }
+    .newRibbon{ position:absolute; top:12px; left:12px; z-index:2; padding:6px 12px; border-radius:999px;
+      background:#ffd23f; color:#141414; font-weight:900; font-size:12.5px; letter-spacing:.12em;
+      box-shadow:0 4px 16px rgba(0,0,0,.45), 0 0 0 2px rgba(255,210,63,.35); pointer-events:none; }
+    .newRibbon.bestRibbon{ background:#ff7a2f; color:#fff; box-shadow:0 4px 16px rgba(0,0,0,.45), 0 0 0 2px rgba(255,122,47,.35); }
+    .badge.badge--best{ background:rgba(255,122,47,.14); border-color:rgba(255,122,47,.75); color:#ff9a5c; font-weight:800; }
+    .badge.badge--new{ background:rgba(255,210,63,.14); border-color:rgba(255,210,63,.7); color:#ffd23f; font-weight:800; }
+
     .disclaimer{ max-width:900px; margin:6px auto 0; color:var(--muted); font-size:12px; line-height:1.5; }
   </style>
 </head>
@@ -639,8 +648,28 @@ function getSelectionDisplayParts(item, includeLabels = true){
     });
 }
 
+/* "New" shows until the product's new_until date (YYYY-MM-DD), then disappears on its own */
+function isNewProduct(product){
+  const badges = Array.isArray(product.badges) ? product.badges : [];
+  if (!badges.some(b => /^new$/i.test(b))) return false;
+  // Wait for real photos before calling a product new
+  const imgs = Array.isArray(product.images) ? product.images : [];
+  if (!imgs.length || imgs.every(src => /coming-soon/i.test(src))) return false;
+  if (!product.new_until) return true;
+  const today = new Date().toISOString().slice(0, 10);
+  return today <= String(product.new_until);
+}
+
+function renderRibbon(p){
+  if (isNewProduct(p)) return `<span class="newRibbon">NEW</span>`;
+  const badges = Array.isArray(p.badges) ? p.badges : [];
+  if (badges.some(b => /^best seller$/i.test(b))) return `<span class="newRibbon bestRibbon">BEST SELLER</span>`;
+  return "";
+}
+
 function getDisplayBadges(product){
-  const badges = Array.isArray(product.badges) ? [...product.badges] : [];
+  const badges = (Array.isArray(product.badges) ? [...product.badges] : []).filter(b => !/^new$/i.test(b));
+  if (isNewProduct(product)) badges.unshift("New");
 
   if (product.tiktok && !badges.includes("Seen on TikTok")) {
     badges.push("Seen on TikTok");
@@ -783,7 +812,11 @@ function renderBadges(p){
     <div class="badgeRow">
       ${badges.map(b => {
         const isGlow = /glow/i.test(b);
-        return `<span class="badge ${isGlow ? "badge--glow" : ""}">${esc(b)}</span>`;
+        const isNew = /^new$/i.test(b);
+        const isBest = /^best seller$/i.test(b);
+        const cls = isNew ? "badge--new" : isBest ? "badge--best" : (isGlow ? "badge--glow" : "");
+        const label = isNew ? "✨ New" : isBest ? "🔥 Best Seller" : esc(b);
+        return `<span class="badge ${cls}">${label}</span>`;
       }).join("")}
     </div>
   `;
@@ -870,6 +903,7 @@ function renderProducts(){
     return `
       <article class="card">
         <div class="thumb">
+          ${renderRibbon(p)}
           <a href="${url}" aria-label="${esc(p.name || "Item")} details">
             <img src="${esc(firstImg)}" alt="${esc(p.name || "Item")}" id="img-${esc(p.id)}" loading="lazy" />
           </a>
@@ -954,6 +988,7 @@ function renderProductView(){
 
     <div class="pvGallery card">
       <div class="thumb">
+        ${renderRibbon(p)}
         <img src="${esc(firstImg)}" alt="${esc(p.name || "Item")}" id="img-${esc(p.id)}" onclick="openLightbox('${esc(p.id)}', currentImgIndex['${esc(p.id)}'] || 0)" />
       </div>
       ${renderThumbStrip(p, imgs)}
