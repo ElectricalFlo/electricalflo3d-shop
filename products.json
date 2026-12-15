@@ -2,7 +2,7 @@
   {
     "id": "veto-mb2-two-full-inserts",
     "category": "tool-storage",
-    "featured_order": 17,
+    "featured_order": 18,
     "name": "Veto MB2 Screwdriver Insert Set — Both Side Pockets",
     "price": 54.99,
     "note": "Organize both exterior side pockets of your Veto MB2. You will receive four made-to-order halves: two halves for the left pocket and two halves for the right pocket. Choose one tested driver setup for each half. Fits any color Veto MB2 and is printed in black. Veto MB2 bag and tools are not included.",
@@ -72,7 +72,7 @@
   {
     "id": "veto-mb2-one-full-insert",
     "category": "tool-storage",
-    "featured_order": 16,
+    "featured_order": 17,
     "name": "Veto MB2 Screwdriver Insert — One Side Pocket",
     "price": 29.99,
     "note": "Organize one exterior side pocket of your Veto MB2. You will receive two made-to-order halves that combine to form one complete pocket insert. Choose one tested driver setup for each half. Fits any color Veto MB2 and is printed in black. Veto MB2 bag and tools are not included.",
@@ -131,7 +131,7 @@
   {
     "id": "veto-mb2-expansion-half-insert",
     "category": "tool-storage",
-    "featured_order": 18,
+    "featured_order": 19,
     "name": "Veto MB2 Swap Half — For Existing Insert Owners",
     "price": 19.99,
     "note": "For customers who already own an ElectricalFlo MB2 insert and want to change one half of their setup. You will receive one made-to-order half. It cannot organize a pocket by itself; one additional compatible half is required. Printed in black. Veto MB2 bag and tools are not included.",
@@ -213,7 +213,7 @@
       "images/APX8000_1.jpg"
     ],
     "callsign": true,
-    "featured_order": 1
+    "featured_order": 2
   },
   {
     "id": "apx-cupholder-wclip",
@@ -241,7 +241,7 @@
       "images/APX_CLIP5.jpg"
     ],
     "callsign": true,
-    "featured_order": 2
+    "featured_order": 3
   },
   {
     "id": "apxnext-cupholder",
@@ -262,7 +262,7 @@
       "images/APXNEXT_NOCLIP2.jpg"
     ],
     "callsign": true,
-    "featured_order": 3
+    "featured_order": 4
   },
   {
     "id": "vp8000",
@@ -287,7 +287,7 @@
       "images/VP8000_1.jpg"
     ],
     "callsign": true,
-    "featured_order": 11,
+    "featured_order": 12,
     "options": [
       {
         "key": "battery",
@@ -335,7 +335,7 @@
         "maxlength": 60
       }
     ],
-    "featured_order": 4
+    "featured_order": 5
   },
   {
     "id": "r7-cupholder",
@@ -356,7 +356,7 @@
       "images/63B5E171-C05F-4391-8B0B-16D1B8319C75_1_105_c.jpeg"
     ],
     "callsign": true,
-    "featured_order": 5
+    "featured_order": 6
   },
   {
     "id": "xpr7550-cupholder",
@@ -379,7 +379,7 @@
       "images/3A679986-23CA-4666-BBE3-BD70255B6A45_1_201_a.jpeg"
     ],
     "callsign": true,
-    "featured_order": 6
+    "featured_order": 7
   },
   {
     "id": "xpr3300-cupholder",
@@ -402,7 +402,7 @@
       "images/95E8BB77-39EA-4123-BE25-4BDED7FCBB22.jpeg"
     ],
     "callsign": true,
-    "featured_order": 12
+    "featured_order": 13
   },
   {
     "id": "xpr3500-cupholder",
@@ -425,7 +425,7 @@
       "images/8E15CA01-13BA-4A32-B76E-DE313B15E52D.jpeg"
     ],
     "callsign": true,
-    "featured_order": 13
+    "featured_order": 14
   },
   {
     "id": "xts5000-cupholder",
@@ -445,7 +445,7 @@
       "images/XTS5000.JPG"
     ],
     "callsign": true,
-    "featured_order": 14
+    "featured_order": 15
   },
   {
     "id": "motorola-minitorvi",
@@ -465,7 +465,7 @@
       "images/IMG_2711.jpg"
     ],
     "callsign": true,
-    "featured_order": 7
+    "featured_order": 8
   },
   {
     "id": "baofeng-dm32uv-cupholder",
@@ -494,24 +494,36 @@
   {
     "id": "radtel-rt950pro-cupholder",
     "category": "radio",
-    "name": "Cup Holder for Radtel RT-950 Pro",
+    "name": "Cup Holder for Radtel RT-950 Pro / Bajeton BJ-9000",
     "price": 39,
     "compatible_batteries": [
       "RT-950 PRO (2600mAh)"
     ],
-    "note": "Made to order. Custom callsign in glow-in-the-dark. Pictures and demo video coming soon.",
+    "note": "Made to order. Custom callsign in glow-in-the-dark. The Radtel RT-950 Pro and Bajeton BJ-9000 are the same radio with different branding, so this holder fits both.",
     "badges": [
       "New",
       "Made to Order",
       "Custom Callsign",
       "Glow-in-the-Dark Callsign"
     ],
-    "new_until": "2027-02-10",
+    "new_until": "2027-02-12",
     "callsign": true,
     "images": [
-      "images/coming-soon.jpg"
+      "images/RT950PRO_1.jpg",
+      "images/RT950PRO_2.jpg"
     ],
-    "featured_order": 9
+    "featured_order": 1,
+    "options": [
+      {
+        "key": "radio",
+        "label": "Your radio",
+        "placeholder": "Choose your radio",
+        "choices": [
+          "Radtel RT-950 Pro",
+          "Bajeton BJ-9000"
+        ]
+      }
+    ]
   },
   {
     "id": "vgc-vrn76-cupholder",
@@ -530,7 +542,7 @@
     ],
     "new_until": "2027-02-10",
     "callsign": true,
-    "featured_order": 10,
+    "featured_order": 11,
     "images": [
       "images/coming-soon.jpg"
     ],
@@ -571,7 +583,7 @@
         "maxlength": 60
       }
     ],
-    "featured_order": 15,
+    "featured_order": 16,
     "lead_time": "Ships in up to 10 business days"
   },
   {
