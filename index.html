@@ -151,6 +151,9 @@
     .badge.badge--best{ background:rgba(255,122,47,.14); border-color:rgba(255,122,47,.75); color:#ff9a5c; font-weight:800; }
     .badge.badge--new{ background:rgba(255,210,63,.14); border-color:rgba(255,210,63,.7); color:#ffd23f; font-weight:800; }
 
+    .tiktokWrap:has(video){ flex-direction:column; gap:10px; }
+    a.ghost.tiktokOut{ display:inline-flex; align-items:center; justify-content:center; text-decoration:none; color:inherit; padding:10px 16px; }
+
     .disclaimer{ max-width:900px; margin:6px auto 0; color:var(--muted); font-size:12px; line-height:1.5; }
   </style>
 </head>
@@ -1556,7 +1559,29 @@ function setModalToImageMode(){
 
 async function openTikTok(productId){
   const p = PRODUCTS.find(x => x.id === productId);
-  if (!p || !p.tiktok) return;
+  if (!p || (!p.tiktok && !p.video_file)) return;
+
+  // Videos hosted on this site (for TikTok videos that can't be embedded)
+  if (p.video_file){
+    document.getElementById("imgModalTitle").textContent = `${p.name || "Demo"} — Demo video`;
+    document.getElementById("imgModal").hidden = false;
+    document.body.style.overflow = "hidden";
+    const img = document.getElementById("imgModalImg");
+    if (img) img.style.display = "none";
+    document.getElementById("imgPrev").style.display = "none";
+    document.getElementById("imgNext").style.display = "none";
+    document.getElementById("imgModalThumbs").style.display = "none";
+    clearTikTokFromModal();
+    document.getElementById("modalMedia").insertAdjacentHTML("beforeend", `
+      <div class="tiktokWrap">
+        <video src="${esc(p.video_file)}" ${p.video_poster ? `poster="${esc(p.video_poster)}"` : ""}
+          controls autoplay playsinline preload="metadata"
+          style="width:auto; max-width:min(520px,92vw); height:min(680px,68vh); border-radius:14px; background:#000;"></video>
+        ${p.tiktok ? `<a class="ghost tiktokOut" href="${esc(p.tiktok)}" target="_blank" rel="noopener">Open on TikTok ↗</a>` : ""}
+      </div>
+    `);
+    return;
+  }
 
   const postId = getTikTokId(p.tiktok);
   if (!postId){

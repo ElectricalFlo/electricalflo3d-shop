@@ -423,7 +423,8 @@ const FEATURED_VIDEOS = [
     subtitle: "Featured ElectricalFlo demo",
     tiktok: "https://www.tiktok.com/@n2cfx/video/7610552793476189471",
     image: "../images/XTS2500_1.jpg",
-    shopUrl: "/?item=xts2500-cupholder"
+    shopUrl: "/?item=xts2500-cupholder",
+    file: "/media/xts2500-demo.mp4"
   },
   {
     title: "Motorola XPR Cup Holder",
@@ -468,7 +469,7 @@ function openVideoAt(index){
   if (!video) return;
 
   const postId = getTikTokId(video.tiktok);
-  if (!postId){
+  if (!postId && !video.file){
     alert("Invalid TikTok URL.");
     return;
   }
@@ -482,6 +483,19 @@ function openVideoAt(index){
   clearTikTokFromModal();
 
   const media = document.getElementById("modalMedia");
+
+  // Videos hosted on this site (for TikTok videos that can't be embedded)
+  if (video.file){
+    media.innerHTML = `
+      <div class="tiktokWrap">
+        <video class="tiktokFrame" src="${video.file}" poster="${video.image || ""}"
+          controls autoplay playsinline preload="metadata" style="object-fit:contain;"></video>
+      </div>
+    `;
+    renderModalFooter(video);
+    return;
+  }
+
   media.innerHTML = `
     <div class="tiktokWrap">
       <iframe
