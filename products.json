@@ -428,6 +428,25 @@
     "featured_order": 14
   },
   {
+    "id": "xts2500-cupholder",
+    "category": "radio",
+    "name": "Cup Holder for Motorola XTS2500",
+    "price": 39,
+    "note": "Made to order. Custom callsign in glow-in-the-dark.",
+    "badges": [
+      "Made to Order",
+      "Custom Callsign",
+      "Glow-in-the-Dark Callsign"
+    ],
+    "callsign": true,
+    "images": [
+      "images/XTS2500_1.jpg",
+      "images/XTS2500_2.jpg"
+    ],
+    "tiktok": "https://www.tiktok.com/@n2cfx/video/7610552793476189471",
+    "featured_order": 15
+  },
+  {
     "id": "xts5000-cupholder",
     "category": "radio",
     "name": "Cup Holder for Motorola XTS5000",
@@ -445,7 +464,7 @@
       "images/XTS5000.JPG"
     ],
     "callsign": true,
-    "featured_order": 15
+    "featured_order": 16
   },
   {
     "id": "motorola-minitorvi",
@@ -584,7 +603,7 @@
         "maxlength": 60
       }
     ],
-    "featured_order": 16,
+    "featured_order": 17,
     "lead_time": "Ships in up to 10 business days"
   },
   {
